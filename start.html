@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <title>Automatisch Bellen</title>
+    <script src="https://meet.jit.si/external_api.js"></script>
+    <style>
+      html, body { margin:0; padding:0; height:100%; background:#000; }
+      #jitsi-meet { width:100%; height:100%; }
+    </style>
+  </head>
+  <body>
+    <div id="jitsi-meet"></div>
+    <script>
+      const domain = "meet.jit.si";
+      const options = {
+        roomName: "oma-ria1935",
+        parentNode: document.querySelector('#jitsi-meet'),
+        configOverwrite: {
+          prejoinPageEnabled: false,
+          disableDeepLinking: true,
+          startWithAudioMuted: false,
+          startWithVideoMuted: false
+        },
+        interfaceConfigOverwrite: {
+          TOOLBAR_BUTTONS: [],
+          SHOW_JITSI_WATERMARK: false,
+          SHOW_WATERMARK_FOR_GUESTS: false,
+          DISABLE_JOIN_LEAVE_NOTIFICATIONS: true,
+          HIDE_INVITE_MORE_HEADER: true
+        },
+        userInfo: { displayName: "Oma Ria (tablet)" }
+      };
+      const api = new JitsiMeetExternalAPI(domain, options);
+    </script>
+  </body>
+</html>
